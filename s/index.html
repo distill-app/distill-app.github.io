@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Distill - Opening Summary...</title>
+    <script>
+        (function() {
+            var params = window.location.search;
+            var path = window.location.pathname;
+
+            // Build the deep link
+            var deepLink = 'distill:/' + path + params;
+
+            // Store URLs
+            var playStoreUrl = 'https://play.google.com/store/apps/details?id=com.distill.app';
+            var appStoreUrl = 'https://apps.apple.com/app/distill/id0000000000';
+
+            // Try to open the app
+            window.location = deepLink;
+
+            // If app doesn't open within 2.5s, redirect to store
+            setTimeout(function() {
+                if (!document.hidden) {
+                    var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+                    window.location = isIOS ? appStoreUrl : playStoreUrl;
+                }
+            }, 2500);
+        })();
+    </script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #191C1A;
+            color: #E1E3DF;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+        }
+        h2 { color: #8CD4B8; margin-bottom: 12px; }
+        p { color: #B3CCBF; }
+        a { color: #8CD4B8; }
+    </style>
+</head>
+<body>
+    <h2>Opening in Distill...</h2>
+    <p>If the app doesn't open, <a href="https://play.google.com/store/apps/details?id=com.distill.app">download it here</a>.</p>
+</body>
+</html>
